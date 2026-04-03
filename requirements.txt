@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+langchain
+langchain_google_genai
+pydantic
+sqlalchemy
+psycopg2-binary
+requests
