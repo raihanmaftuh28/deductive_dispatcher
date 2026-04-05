@@ -30,6 +30,8 @@ services:
      - n8n_data:/home/node/ .n8n
     depends_on:
      - api
+    environment:
+     - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
 
 volumes:
   pg_data:
