@@ -1,0 +1,69 @@
+{
+  "name": "AI_Dispatcher",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "02efb1d2-9c32-4753-9e92-07824e6f5869",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "16d5fb73-5f69-4d17-bc7a-2017ef2cb3d5",
+      "name": "Webhook",
+      "webhookId": "02efb1d2-9c32-4753-9e92-07824e6f5869"
+    },
+    {
+      "parameters": {
+        "chatId": "=@AI_dispatcherattel34ram",
+        "text": "=[{{ $json.body.department.toUpperCase() }}]\n\nUrgency Level : {{ $json.body.urgency }}\nMessage : {{ $json.body.original_text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "40272316-4b46-4f73-b4c6-f82df03849c1",
+      "name": "Send a text message",
+      "webhookId": "1d57ae37-1057-4489-a81d-51cf2e9c0306",
+      "credentials": {
+        "telegramApi": {
+          "id": "1htnCYS6vh88Rkl9",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4187a459-4258-48ee-ae72-4efd9b53a42b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0ebd857207026a46624073fe6742375ee5d7d60e6e946ead314b28d524059037"
+  },
+  "id": "OgmAaF7Q9LQw1Jjp",
+  "tags": []
+}

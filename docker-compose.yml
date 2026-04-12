@@ -27,11 +27,12 @@ services:
     ports:
      - "5678:5678"
     volumes:
-     - n8n_data:/home/node/ .n8n
+     - n8n_data:/home/node/.n8n
     depends_on:
      - api
     environment:
      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+     - N8N_ENV_VARS_EXPOSED=TELEGRAM_CHAT_ID
 
 volumes:
   pg_data:
